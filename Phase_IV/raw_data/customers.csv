@@ -1,0 +1,5 @@
+"CUSTOMER_ID","FIRST_NAME","LAST_NAME","EMAIL","PHONE","COUNTRY","CREATED_AT"
+1,"Alice","Uwimana","alice@gmail.com","+250780123456","Rwanda",07-NOV-26
+2,"Bob","Mugisha","bob@gmail.com","+250780000002","Rwanda",07-NOV-26
+3,"Clara","Iradukunda","clara@gmail.com","+250780000003","Rwanda",07-NOV-26
+4,"David","Niyonzima","david@gmail.com","+250780000004","Rwanda",07-NOV-26
