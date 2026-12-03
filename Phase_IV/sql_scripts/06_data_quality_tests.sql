@@ -1,0 +1,52 @@
+-- Phase IV: Data quality tests
+-- Expected result for COUNT-based invalid-record tests: 0.
+-- Expected result for duplicate checks: no rows selected.
+
+-- A. Reservations reference existing customers and rooms
+SELECT COUNT(*) AS INVALID_RESERVATIONS
+FROM RESERVATIONS r
+WHERE NOT EXISTS (SELECT 1 FROM CUSTOMERS c WHERE c.CUSTOMER_ID = r.CUSTOMER_ID)
+   OR NOT EXISTS (SELECT 1 FROM ROOMS rm WHERE rm.ROOM_ID = r.ROOM_ID);
+
+-- B. Payments reference existing reservations
+SELECT COUNT(*) AS INVALID_PAYMENTS
+FROM PAYMENTS p
+WHERE NOT EXISTS (SELECT 1 FROM RESERVATIONS r WHERE r.RESERVATION_ID = p.RESERVATION_ID);
+
+-- C. Reservation services reference existing reservations and services
+SELECT COUNT(*) AS INVALID_RESERVATION_SERVICES
+FROM RESERVATION_SERVICES rs
+WHERE NOT EXISTS (SELECT 1 FROM RESERVATIONS r WHERE r.RESERVATION_ID = rs.RESERVATION_ID)
+   OR NOT EXISTS (SELECT 1 FROM SERVICES s WHERE s.SERVICE_ID = rs.SERVICE_ID);
+
+-- D. Rooms reference existing hotels and room types
+SELECT COUNT(*) AS INVALID_ROOMS
+FROM ROOMS rm
+WHERE NOT EXISTS (SELECT 1 FROM HOTELS h WHERE h.HOTEL_ID = rm.HOTEL_ID)
+   OR NOT EXISTS (SELECT 1 FROM ROOM_TYPES rt WHERE rt.ROOM_TYPE_ID = rm.ROOM_TYPE_ID);
+
+-- E. Reservation date order
+SELECT COUNT(*) AS INVALID_DATES
+FROM RESERVATIONS
+WHERE CHECK_OUT_DATE <= CHECK_IN_DATE;
+
+-- F. Duplicate customer emails (expected: no rows)
+SELECT EMAIL, COUNT(*) AS TOTAL
+FROM CUSTOMERS
+GROUP BY EMAIL
+HAVING COUNT(*) > 1;
+
+-- G. Duplicate room numbers within a hotel (expected: no rows)
+SELECT HOTEL_ID, ROOM_NUMBER, COUNT(*) AS TOTAL
+FROM ROOMS
+GROUP BY HOTEL_ID, ROOM_NUMBER
+HAVING COUNT(*) > 1;
+
+-- H. Positive payment amounts
+SELECT COUNT(*) AS INVALID_PAYMENT_AMOUNTS FROM PAYMENTS WHERE AMOUNT <= 0;
+
+-- I. Positive service prices
+SELECT COUNT(*) AS INVALID_SERVICE_PRICES FROM SERVICES WHERE SERVICE_PRICE <= 0;
+
+-- J. Positive room-type prices
+SELECT COUNT(*) AS INVALID_ROOM_PRICES FROM ROOM_TYPES WHERE PRICE_PER_NIGHT <= 0;
