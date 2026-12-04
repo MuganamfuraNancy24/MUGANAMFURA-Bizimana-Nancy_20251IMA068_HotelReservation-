@@ -1,9 +1,4 @@
 
--- Name: Muganamfura Bizimana Nancy
--- Student ID: 20251IMA068
--- Group: Individual Project
--- Project: Hotel Reservation and Booking Management System
--- Test: CALCULATE_RESERVATION_COST
 
 SET SERVEROUTPUT ON;
 
