@@ -1,9 +1,4 @@
 
--- Name: Muganamfura Bizimana Nancy
--- Student ID: 20251IMA068
--- Group: Individual Project
--- Project: Hotel Reservation and Booking Management System
--- Script: 02_test_exception_handling.sql
 
 SET SERVEROUTPUT ON;
 
