@@ -1,10 +1,4 @@
 
--- Name: Muganamfura Bizimana Nancy
--- Student ID: 20251IMA068
--- Group: Individual Project
--- Project: Hotel Reservation and Booking Management System
--- Script: 04_calculate_payment_total.sql
-
 CREATE OR REPLACE PROCEDURE CALCULATE_PAYMENT_TOTAL (
     p_reservation_id IN RESERVATIONS.RESERVATION_ID%TYPE,
     p_total_paid OUT PAYMENTS.AMOUNT%TYPE
@@ -12,7 +6,7 @@ CREATE OR REPLACE PROCEDURE CALCULATE_PAYMENT_TOTAL (
 AS
     v_reservation_id RESERVATIONS.RESERVATION_ID%TYPE;
 BEGIN
-    -- Check whether the reservation exists
+
     SELECT RESERVATION_ID
     INTO v_reservation_id
     FROM RESERVATIONS
