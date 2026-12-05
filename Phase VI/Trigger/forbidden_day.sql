@@ -1,0 +1,60 @@
+CREATE OR REPLACE FUNCTION IS_FORBIDDEN_DAY (
+    P_CHECK_DATE IN DATE
+)
+RETURN VARCHAR2
+IS
+    V_DAY VARCHAR2(20);
+    V_HOLIDAY_COUNT NUMBER;
+BEGIN
+    -- Get the day of the week
+    V_DAY := TO_CHAR(
+        P_CHECK_DATE,
+        'FMDAY',
+        'NLS_DATE_LANGUAGE=ENGLISH'
+    );
+
+    -- Check whether the date is a public holiday
+    SELECT COUNT(*)
+    INTO V_HOLIDAY_COUNT
+    FROM HOLIDAYS
+    WHERE TRUNC(HOLIDAY_DATE) = TRUNC(P_CHECK_DATE);
+
+    -- Weekdays and public holidays are forbidden
+    IF V_DAY IN (
+        'MONDAY',
+        'TUESDAY',
+        'WEDNESDAY',
+        'THURSDAY',
+        'FRIDAY'
+    )
+    OR V_HOLIDAY_COUNT > 0
+    THEN
+        RETURN 'FORBIDDEN';
+    ELSE
+        RETURN 'ALLOWED';
+    END IF;
+
+END IS_FORBIDDEN_DAY;
+/
+
+-- Verify function compilation
+SELECT OBJECT_NAME, STATUS
+FROM USER_OBJECTS
+WHERE OBJECT_NAME = 'IS_FORBIDDEN_DAY'
+  AND OBJECT_TYPE = 'FUNCTION';
+
+-- Test the function
+SELECT
+    DATE '2026-12-07' AS TEST_DATE,
+    IS_FORBIDDEN_DAY(DATE '2026-12-07') AS RESULT
+FROM DUAL;
+
+SELECT
+    DATE '2026-12-05' AS TEST_DATE,
+    IS_FORBIDDEN_DAY(DATE '2026-12-05') AS RESULT
+FROM DUAL;
+
+SELECT
+    DATE '2027-01-01' AS TEST_DATE,
+    IS_FORBIDDEN_DAY(DATE '2027-01-01') AS RESULT
+FROM DUAL;
