@@ -1,9 +1,4 @@
 
--- Name: Muganamfura Bizimana Nancy
--- Student ID: 20251IMA068
--- Group: Individual Project
--- Project: Hotel Reservation and Booking Management System
--- Script: 03_update_reservation_status.sql
 
 CREATE OR REPLACE PROCEDURE UPDATE_RESERVATION_STATUS (
     p_reservation_id IN RESERVATIONS.RESERVATION_ID%TYPE,
