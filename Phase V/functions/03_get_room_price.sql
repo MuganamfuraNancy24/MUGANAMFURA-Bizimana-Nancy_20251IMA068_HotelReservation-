@@ -1,10 +1,4 @@
 
--- Name: Muganamfura Bizimana Nancy
--- Student ID: 20251IMA068
--- Group: Individual Project
--- Project: Hotel Reservation and Booking Management System
--- Script: 03_get_room_price.sql
-
 CREATE OR REPLACE FUNCTION GET_ROOM_PRICE (
     p_room_id IN ROOMS.ROOM_ID%TYPE
 )
