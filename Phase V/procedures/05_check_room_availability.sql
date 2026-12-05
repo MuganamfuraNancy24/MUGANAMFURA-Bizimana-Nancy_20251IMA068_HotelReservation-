@@ -1,9 +1,4 @@
 
--- Name: Muganamfura Bizimana Nancy
--- Student ID: 20251IMA068
--- Group: Individual Project
--- Project: Hotel Reservation and Booking Management System
--- Script: 05_check_room_availability.sql
 
 CREATE OR REPLACE PROCEDURE CHECK_ROOM_AVAILABILITY (
     p_room_id IN ROOMS.ROOM_ID%TYPE,
