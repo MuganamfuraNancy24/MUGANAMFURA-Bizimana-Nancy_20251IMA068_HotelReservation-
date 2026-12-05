@@ -1,12 +1,4 @@
 
--- =====================================================
--- Name: Muganamfura Bizimana Nancy
--- Student ID: 20251IMA068
--- Group: Individual Project
--- Project: Hotel Reservation and Booking Management System
--- Script: 02_add_reservation.sql
--- Purpose: Create a reservation with validation
--- =====================================================
 
 CREATE OR REPLACE PROCEDURE ADD_RESERVATION (
     p_customer_id IN CUSTOMERS.CUSTOMER_ID%TYPE,
