@@ -20,19 +20,26 @@ The project uses hotel reservation data prepared for academic and system-develop
 
 ## 4. Dataset Contents
 The database contains information about:
-- Hotels
-- Room types
-- Rooms
-- Customers
-- Reservations
-- Payments
-- Services
-- Employees
+CUSTOMERS	
+DML_AUDIT_LOG	
+EMPLOYEES	
+HOLIDAYS	
+HOTELS	
+PAYMENTS	
+RESERVATIONS	
+RESERVATION_AUDIT	
+RESERVATION_SERVICES	
+ROOMS	
+ROOM_BULK_LOG	
+ROOM_TYPES	
+SERVICES
 
 ## 5. Dataset Size
-- **Number of records:** [Enter the actual number of records]
-- **Number of tables:** [Enter the actual number of tables]
-- **File format:** SQL scripts and Oracle relational tables
+- **Number of tables: 13
+- **Total records: 68
+- **Database: Oracle Database 21c
+- **PDB: XEPDB1
+- **File format: SQL scripts and Oracle relational tables
 
 ## 6. Data License
 [State the actual license or permission applicable to the dataset. If the data was created for this academic project, state that clearly.]
