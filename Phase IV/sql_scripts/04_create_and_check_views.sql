@@ -1,4 +1,4 @@
--- Phase IV: Create/test the third view using verified column names
+
 CREATE OR REPLACE VIEW VW_ROOM_AVAILABILITY AS
 SELECT r.ROOM_ID, r.ROOM_NUMBER, rt.TYPE_NAME, rt.PRICE_PER_NIGHT,
        r.ROOM_STATUS, h.HOTEL_NAME
