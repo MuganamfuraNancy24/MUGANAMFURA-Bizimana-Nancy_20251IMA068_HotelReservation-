@@ -1,4 +1,4 @@
--- Phase IV: Check primary keys, foreign keys, and constraints
+
 SELECT c.TABLE_NAME, c.CONSTRAINT_NAME, c.CONSTRAINT_TYPE,
        cc.COLUMN_NAME, c.R_CONSTRAINT_NAME
 FROM USER_CONSTRAINTS c
