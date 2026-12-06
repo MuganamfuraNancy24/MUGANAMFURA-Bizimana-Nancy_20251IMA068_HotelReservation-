@@ -1,4 +1,4 @@
--- Phase IV: Count records in all 11 existing tables
+
 SELECT *
 FROM (
     SELECT 'CUSTOMERS' AS TABLE_NAME, COUNT(*) AS TOTAL_RECORDS FROM CUSTOMERS
